@@ -1,0 +1,62 @@
+# EXPERIMENTAL demo workspace. Test federations only.
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+version = "0.1.0"
+rust-version = "1.89"
+publish = false
+
+# ---------------------------------------------------------------------------
+# Fedimint pins. This block is the ONLY place to edit when Fedimint v0.14.0 and
+# the escrow module crates are published: swap each `git`/`rev` for `version`.
+# The fedimint rev must equal the one fedimint-escrow pins at its own rev.
+# ---------------------------------------------------------------------------
+[workspace.dependencies]
+fedimint-client = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-api-client = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-connectors = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-core = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-cursed-redb = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-dummy-client = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-dummy-server = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-mint-client = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-mint-server = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-server = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-server-core = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
+fedimint-escrow-client = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
+fedimint-escrow-common = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
+fedimint-escrow-server = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
+# ---------------------------------------------------------------------------
+
+pontmore-core = { path = "crates/pontmore-core" }
+escrow-adapter = { path = "crates/escrow-adapter" }
+operator = { path = "crates/operator" }
+
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive", "env"] }
+futures = "0.3"
+hex = "0.4"
+nostr = { version = "0.44", features = ["std", "nip59"] }
+nostr-relay-builder = "0.44"
+nostr-sdk = { version = "0.44", features = ["nip59"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+thiserror = "2"
+tokio = { version = "1.48", features = ["full"] }
+tokio-rustls = { version = "0.26", features = ["aws_lc_rs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+
+[profile.dev]
+debug = 0

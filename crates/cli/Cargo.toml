@@ -1,0 +1,31 @@
+[package]
+name = "pontfed"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+base64 = { workspace = true }
+clap = { workspace = true }
+escrow-adapter = { workspace = true }
+hex = { workspace = true }
+nostr = { workspace = true }
+nostr-sdk = { workspace = true }
+operator = { workspace = true }
+pontmore-core = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml_ng = { workspace = true }
+tokio = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[[bin]]
+name = "pontfed"
+path = "src/main.rs"

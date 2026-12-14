@@ -1,0 +1,32 @@
+[package]
+name = "devnet"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = "0.1"
+anyhow = { workspace = true }
+fedimint-api-client = { workspace = true }
+axum = { workspace = true }
+clap = { workspace = true }
+fedimint-connectors = { workspace = true }
+fedimint-core = { workspace = true }
+fedimint-server = { workspace = true }
+fedimint-server-core = { workspace = true }
+fedimint-escrow-server = { workspace = true }
+fedimint-mint-server = { workspace = true }
+fedimint-dummy-server = { workspace = true }
+nostr-relay-builder = { workspace = true }
+tokio = { workspace = true }
+tokio-rustls = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[[bin]]
+name = "pontfed-devnet"
+path = "src/main.rs"
