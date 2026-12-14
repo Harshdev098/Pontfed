@@ -1,0 +1,167 @@
+{
+  "description": "a second core/accept, sent twice",
+  "expect": {
+    "state": "secured",
+    "forked": false,
+    "rejected": [
+      "replayed action",
+      "duplicate event id"
+    ],
+    "root_error": null
+  },
+  "descriptor": {
+    "id": "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+    "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+    "created_at": 1779999400,
+    "kind": 30361,
+    "tags": [
+      [
+        "d",
+        "fedimint-escrow"
+      ],
+      [
+        "t",
+        "pontmore-network:fedimint"
+      ]
+    ],
+    "content": "{\"version\":1,\"escrow_type\":\"fedimint_escrow\",\"networks\":[\"fedimint\"],\"expires_at\":1780086400,\"service\":{\"schema\":{\"type\":\"openapi\",\"url\":\"https://example.com/fedimint-escrow-v1.0.0.yaml\"}}}",
+    "sig": "a07d9620fdeb8f5f39738f381e1e1ee5a11ca842f0d9d51197ee3212af52b5b43a43169135b56269dd1683446871bb8a393441ec3773bb49482ffe8f417f4c5b"
+  },
+  "root": {
+    "id": "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+    "pubkey": "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+    "created_at": 1780000000,
+    "kind": 7300,
+    "tags": [
+      [
+        "p",
+        "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+        "",
+        "swap/agent"
+      ],
+      [
+        "p",
+        "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+        "",
+        "swap/customer"
+      ],
+      [
+        "p",
+        "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+        "",
+        "core/escrow"
+      ],
+      [
+        "p",
+        "462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b",
+        "",
+        "core/resolver"
+      ],
+      [
+        "e",
+        "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+        "",
+        "escrow-version"
+      ],
+      [
+        "a",
+        "30361:531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337:fedimint-escrow",
+        "",
+        "escrow"
+      ]
+    ],
+    "content": "{\"version\":2,\"profile\":\"pontmore/swap@1\",\"terms\":{\"direction\":\"fiat_to_btc\",\"fiat\":{\"currency\":\"KES\",\"amount\":\"1000\"},\"bitcoin\":{\"amount\":\"60000\",\"unit\":\"sat\",\"network\":\"fedimint\"},\"payment_channel\":\"simulated@1\",\"deadlines\":{\"fiat_pay_by\":1780000300,\"fiat_confirm_by\":1780000480}},\"expires_at\":1780000180}",
+    "sig": "75a2d9880bea52afe84e85ce8814dcef1d22444872af31dd8b370848843431d97e64dbd6aff96dc2bdf093314199cc5873fbc4b9753d76d3bb102aae8d960dcb"
+  },
+  "actions": [
+    {
+      "id": "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000020,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/accept\"}",
+      "sig": "f75bfc614f4653091e82f2434b749bd7aaf6722599f8ff10adf6832b63ad81b730e16d46675878c4964aa1dbdcfff265e1509e3ec589a6ce85cfc8ca9820c075"
+    },
+    {
+      "id": "735880f2d3920a47ea110d4b046d5e1a2087184fbfe0f319d6aa96d35a98105b",
+      "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+      "created_at": 1780000040,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/secure\",\"data\":{\"evidence\":[{\"type\":\"opaque\",\"value\":\"fedimint:fed:escrow\"}]}}",
+      "sig": "46ecf55965a75c5c1323cf5c0c313eb3129546cfce60d7753e83d1d9c86891267ea1af52ffec0eecf6c8a99752cd23f3b93f373a6bbfa4cb2d9d265a0a19752b"
+    },
+    {
+      "id": "7436c4a949c555d344856b62f63d49913f52ad86367e421b6bee19da1b263d80",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000050,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "735880f2d3920a47ea110d4b046d5e1a2087184fbfe0f319d6aa96d35a98105b",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/accept\"}",
+      "sig": "4269a2f914f4084ae9f497e4680d8722031c08c3f63edab961bbc0db25ca644618e49a8975a417067ca762a939958d2b652982346330becb9fbfb6dd035d51f7"
+    },
+    {
+      "id": "7436c4a949c555d344856b62f63d49913f52ad86367e421b6bee19da1b263d80",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000050,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "735880f2d3920a47ea110d4b046d5e1a2087184fbfe0f319d6aa96d35a98105b",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/accept\"}",
+      "sig": "4269a2f914f4084ae9f497e4680d8722031c08c3f63edab961bbc0db25ca644618e49a8975a417067ca762a939958d2b652982346330becb9fbfb6dd035d51f7"
+    }
+  ],
+  "committed": {}
+}

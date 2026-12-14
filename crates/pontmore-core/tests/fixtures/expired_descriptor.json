@@ -1,0 +1,75 @@
+{
+  "description": "the pinned descriptor had already expired when the root was made",
+  "expect": {
+    "state": null,
+    "forked": false,
+    "rejected": [],
+    "root_error": "expired"
+  },
+  "descriptor": {
+    "id": "226d882c7a4f59a7f7dc70d69e5f5e455f4b028d3bcbed7e543972138183ba1a",
+    "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+    "created_at": 1779999400,
+    "kind": 30361,
+    "tags": [
+      [
+        "d",
+        "fedimint-escrow"
+      ],
+      [
+        "t",
+        "pontmore-network:fedimint"
+      ]
+    ],
+    "content": "{\"version\":1,\"escrow_type\":\"fedimint_escrow\",\"networks\":[\"fedimint\"],\"expires_at\":1779999999,\"service\":{\"schema\":{\"type\":\"openapi\",\"url\":\"https://example.com/fedimint-escrow-v1.0.0.yaml\"}}}",
+    "sig": "71d2fbbe24e6625ebcc1bfba0ce60faa369906149ddf0db2a1dcccf6bcd08dec8c55da059ac2dd9487c74c45dbf55f6c6291e7e8dd7398c3c0013e39bea88a66"
+  },
+  "root": {
+    "id": "fcf9a0ebe5bbc88367d0475d72c8e5cddeb981d677ee146e91232cb23700d6d3",
+    "pubkey": "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+    "created_at": 1780000000,
+    "kind": 7300,
+    "tags": [
+      [
+        "p",
+        "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+        "",
+        "swap/agent"
+      ],
+      [
+        "p",
+        "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+        "",
+        "swap/customer"
+      ],
+      [
+        "p",
+        "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+        "",
+        "core/escrow"
+      ],
+      [
+        "p",
+        "462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b",
+        "",
+        "core/resolver"
+      ],
+      [
+        "e",
+        "226d882c7a4f59a7f7dc70d69e5f5e455f4b028d3bcbed7e543972138183ba1a",
+        "",
+        "escrow-version"
+      ],
+      [
+        "a",
+        "30361:531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337:fedimint-escrow",
+        "",
+        "escrow"
+      ]
+    ],
+    "content": "{\"version\":2,\"profile\":\"pontmore/swap@1\",\"terms\":{\"direction\":\"fiat_to_btc\",\"fiat\":{\"currency\":\"KES\",\"amount\":\"1000\"},\"bitcoin\":{\"amount\":\"60000\",\"unit\":\"sat\",\"network\":\"fedimint\"},\"payment_channel\":\"simulated@1\",\"deadlines\":{\"fiat_pay_by\":1780000300,\"fiat_confirm_by\":1780000480}},\"expires_at\":1780000180}",
+    "sig": "695848e8c7242be34b7d9c15bf04f69151ad53b23e9747cacddd66b4cb34dbd8143d62d4eb064fa61460ce49b6162e769df3d36fe1c371f3918c8a22c5772b78"
+  },
+  "actions": [],
+  "committed": {}
+}
