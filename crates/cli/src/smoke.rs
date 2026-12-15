@@ -26,7 +26,10 @@ pub async fn run(data: &Path) -> Result<()> {
     funder.faucet(100_000).await?;
     let before = funder.balance_msat().await?;
     println!("funder    balance {}  (from the test faucet)", sats(before));
-    println!("recipient balance {}", sats(recipient.balance_msat().await?));
+    println!(
+        "recipient balance {}",
+        sats(recipient.balance_msat().await?)
+    );
 
     let fees = funder.fee_quote(AMOUNT_MSAT, 1).await?;
     println!(
@@ -47,7 +50,10 @@ pub async fn run(data: &Path) -> Result<()> {
             resolution_period_secs: 600,
         })
         .await?;
-    let contract = funder.contract(&created.escrow_id).await?.expect("contract exists");
+    let contract = funder
+        .contract(&created.escrow_id)
+        .await?
+        .expect("contract exists");
     println!("escrow {} is {:?}", created.escrow_id, contract.status);
     let after_lock = funder.balance_msat().await?;
     println!(
@@ -60,7 +66,10 @@ pub async fn run(data: &Path) -> Result<()> {
     let signature = funder.sign_release(&created.escrow_id).await?;
     println!("funder signed a release (bearer signature, sent privately in the demo)");
     let received = recipient.release(&created.escrow_id, &signature).await?;
-    let contract = funder.contract(&created.escrow_id).await?.expect("contract exists");
+    let contract = funder
+        .contract(&created.escrow_id)
+        .await?
+        .expect("contract exists");
     println!("escrow is now {:?}", contract.status);
     println!(
         "recipient balance {}  (received {}, the rest of {} went to mint fees)",

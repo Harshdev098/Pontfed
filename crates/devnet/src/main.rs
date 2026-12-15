@@ -235,7 +235,9 @@ async fn start_guardians(base_port: u16) -> Result<(TaskGroup, InviteCode, Feder
 #[tokio::main]
 async fn main() -> Result<()> {
     tracing_subscriber::fmt()
-        .with_env_filter(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "warn".into()))
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "warn".into()),
+        )
         .init();
     let args = Args::parse();
     std::fs::create_dir_all(&args.data)?;
@@ -265,7 +267,10 @@ async fn main() -> Result<()> {
     println!("federation id: {federation_id}");
     println!("invite code:   {invite}");
     println!("relay:         {relay_url}");
-    println!("written to {}/invite.txt and relay.txt", args.data.display());
+    println!(
+        "written to {}/invite.txt and relay.txt",
+        args.data.display()
+    );
     tokio::signal::ctrl_c().await?;
     Ok(())
 }
