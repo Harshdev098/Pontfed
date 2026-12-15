@@ -1888,6 +1888,7 @@ dependencies = [
  "fedimint-dummy-client",
  "fedimint-escrow-client",
  "fedimint-escrow-common",
+ "fedimint-escrow-reader",
  "fedimint-mint-client",
  "futures",
  "serde",
@@ -5153,6 +5154,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nostr-io"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "nostr",
+ "nostr-sdk",
+ "pontmore-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nostr-relay-builder"
 version = "0.44.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5400,12 +5413,11 @@ dependencies = [
  "escrow-adapter",
  "hex",
  "nostr",
- "nostr-sdk",
+ "nostr-io",
  "pontmore-core",
  "serde",
  "serde_json",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -5787,7 +5799,7 @@ dependencies = [
  "escrow-adapter",
  "hex",
  "nostr",
- "nostr-sdk",
+ "nostr-io",
  "operator",
  "pontmore-core",
  "reqwest 0.12.28",
@@ -5795,7 +5807,6 @@ dependencies = [
  "serde_json",
  "serde_yaml_ng",
  "tokio",
- "tracing-subscriber",
 ]
 
 [[package]]

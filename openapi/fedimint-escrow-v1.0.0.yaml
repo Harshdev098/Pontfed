@@ -1,0 +1,441 @@
+openapi: 3.0.3
+info:
+  title: pontfed fedimint_escrow operator (EXPERIMENTAL)
+  version: 1.0.0
+  contact:
+    name: pontfed (EXPERIMENTAL demo)
+    url: https://github.com/pontmore/protocol
+  description: |
+    EXPERIMENTAL. Test federations only. No real money.
+
+    Service schema for a PIP-01 descriptor with `escrow_type` `fedimint_escrow`
+    and network `fedimint`, used by the `pontmore/swap@1` profile. PIP-01 gives
+    this schema ownership of everything below.
+
+    ## Who the operator is
+
+    The descriptor publisher key IS the `core/escrow` key: it signs quotes and
+    publishes `core/secure`, `core/settle` and `core/refund`. The `core/resolver`
+    key is a different Nostr key, returned by `GET /v1/info`. A participant that
+    accepts a coordination MUST check that the root binds exactly the
+    `escrow_pubkey` and `resolver_pubkey` served here, and that `escrow_pubkey`
+    equals the descriptor publisher. The Fedimint arbiter key is a third key,
+    named in every quote.
+
+    ## Reference format
+
+    The opaque evidence of `core/secure` is
+    `fedimint:<federation_id>:<escrow_id>`: `federation_id` is 64 hex
+    characters, `escrow_id` is 64 hex characters. Nothing else is published
+    about the contract.
+
+    ## Quote format and signature rule
+
+    `POST /v1/quotes` returns `quote_b64` (the exact bytes of a JSON object, see
+    `Quote`) and `signature`. The signature is BIP-340 by the `escrow_pubkey` over
+    the SHA-256 of the decoded `quote_b64` bytes. Clients MUST decode, hash and
+    verify those exact bytes, and only then parse them. They MUST NOT parse and
+    re-serialise. A root binds the quote through `commitments.quote`, which is
+    `sha256-bytes@1` over the same decoded bytes (the signature is not part of
+    the committed bytes). The quote is valid until `valid_until` and is not tied
+    to one coordination. The operator only secures contracts for a quote it
+    issued.
+
+    ## What the operator checks before `core/secure`
+
+    `POST /v1/escrows` publishes `core/secure` only if all of these hold, and
+    publishes nothing otherwise:
+
+    1. The coordination exists, its chain is valid and not forked, and its state
+       is `accepted` (not disputed).
+    2. The root binds this operator's escrow and resolver keys and pins the
+       descriptor revision this operator serves.
+    3. The customer's private terms arrived (gift wrap, kind 1059) and match
+       `commitments.private_terms`; the quote matches `commitments.quote`, was
+       issued by this operator, and had not expired when the root was created.
+    4. The escrow id is not already used by another coordination, and the
+       coordination has no other escrow.
+    5. The contract exists on the federation and is `Active`.
+    6. `federation_id` equals this federation.
+    7. The recipient key equals `fedimint_recipient_key` in the private terms
+       (the customer's key).
+    8. The arbiter key equals the quoted `arbiter_key`.
+    9. `arbiter_fee` equals the quoted `arbiter_fee_msat`, and the fee keys equal
+       the quoted `fee_keys`.
+    10. `amount` equals the root bitcoin amount in msats.
+    11. `default_fallback` is `Refund`.
+    12. `timeout` is within `[fiat_confirm_by, fiat_confirm_by + 3600]` seconds
+        and `resolution_period` is within `[600, 86400]` seconds.
+
+    Registration is not authenticated. It cannot move money, and a contract that
+    passes the checks is a contract the customer can verify for itself, but
+    anyone who knows a coordination id could register a conforming escrow first.
+    Customers MUST check the contract themselves before sending fiat.
+
+    ## Supported dispute effects
+
+    The accepted service supports exactly two effects of `core/resolve_dispute`:
+    `authorize_settlement` and `authorize_refund`. `resume` and `cancel` are not
+    supported. The dispute policy identifier is
+    `pontfed-demo-placeholder@1`, a labelled placeholder: it rules Release if
+    the chain holds a valid `swap/fiat_sent`, otherwise Refund. It is not
+    arbitration.
+
+    ## How money moves, timeouts and recovery
+
+    The federation is the source of truth for money; the chain is a public
+    mirror. The operator mirrors a final contract into `core/settle` (Released)
+    or `core/refund` (Refunded) when the chain authorises it, and closes an
+    open dispute with the effect that matches a contract that is already final.
+
+    - Release. After `core/authorize_settlement` the agent (funder) sends the
+      release signature privately to the customer (gift wrap). It is a bearer
+      authorisation, valid until the contract leaves `Active`, so it never
+      appears in a public event or in this API. The customer submits it with
+      `resolve_escrow` and receives the full amount (less mint fees).
+    - Timeout. After the contract `timeout` (federation time, one-minute steps)
+      either party may engage the arbiter. A release signature is then useless.
+    - Unilateral refund. The funder alone cannot refund before `timeout`. After
+      `core/authorize_refund` the funder waits for `timeout`, engages the
+      arbiter, and the operator rules Refund; the funder then claims
+      `amount - arbiter_fee`.
+    - Dispute. After engagement the operator rules within `resolution_period`
+      (at least 600 s). Rulings write a claim pool; each key claims its entry
+      with `claim_payout`.
+    - Silent arbiter. After `resolve_by` a party calls `trigger_fallback`. The
+      fallback is always Refund, with no arbiter fee.
+    - A ruling is only recorded on the chain when a participant first posted
+      `core/open_dispute` (or `core/authorize_refund` exists for a Refund).
+      Otherwise the operator waits and posts nothing.
+
+    ## Time
+
+    Deadlines in the coordination root are wall-clock Unix times compared with
+    event `created_at`. Contract timeouts use the federation consensus clock,
+    which lags wall time by up to a minute.
+
+    ## Fees
+
+    The federation charges a creation fee (`1 sat + 100 msat per key`) paid by
+    the funder on top of the amount. Resolution and claims carry no escrow fee,
+    but mint fees apply to the ecash notes that move. A ruling pays the arbiter
+    fee out of the amount.
+  x-pontmore:
+    escrow_type: fedimint_escrow
+    networks: [fedimint]
+    reference_format: "fedimint:<federation_id>:<escrow_id>"
+    dispute_effects: [authorize_settlement, authorize_refund]
+    experimental: true
+servers:
+  - url: http://127.0.0.1:7878
+    description: >-
+      Local demo only. PIP-01 requires an https schema URL and no loopback
+      fetch; the local demo needs --allow-local-schema and is NON-CONFORMANT.
+tags:
+  - name: operator
+    description: Identity of the operator.
+  - name: quote
+    description: Signed, expiring quotes.
+  - name: escrow
+    description: Registering and reading escrow contracts.
+paths:
+  /v1/info:
+    get:
+      operationId: getInfo
+      tags: [operator]
+      summary: Operator keys and federation id
+      description: The Nostr keys and Fedimint keys a participant must check against the root.
+      responses:
+        "200":
+          description: The operator identities.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Info"
+  /v1/quotes:
+    post:
+      operationId: createQuote
+      tags: [quote]
+      summary: Get a signed, expiring quote for an escrow amount
+      description: Returns the exact quote bytes and a signature over their SHA-256.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequest"
+      responses:
+        "200":
+          description: The exact quote bytes and their signature.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /v1/escrows:
+    post:
+      operationId: registerEscrow
+      tags: [escrow]
+      summary: Register a funded contract and have the operator publish core/secure
+      description: >-
+        Checks the contract against the coordination and the quote, then
+        publishes `core/secure` with evidence `fedimint:<federation_id>:<escrow_id>`.
+        Repeating the same request is harmless.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "200":
+          description: Secured (or already registered).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "422":
+          $ref: "#/components/responses/Error"
+  /v1/escrows/{escrow_id}:
+    get:
+      operationId: getEscrow
+      tags: [escrow]
+      summary: What the operator sees on the federation
+      description: Read-only. Reports the contract as the federation holds it.
+      parameters:
+        - name: escrow_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/Hex32"
+      responses:
+        "200":
+          description: The contract, its claim pool and the federation time.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EscrowStatus"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+components:
+  responses:
+    Error:
+      description: Request refused. `reasons` lists every failed check.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Hex32:
+      type: string
+      pattern: "^[0-9a-f]{64}$"
+      description: 32 bytes, lowercase hex.
+    CompressedKey:
+      type: string
+      pattern: "^0[23][0-9a-f]{64}$"
+      description: >-
+        33-byte compressed secp256k1 key. The contract hash covers all 33 bytes,
+        so keys are never passed x-only.
+    Info:
+      type: object
+      required:
+        - version
+        - experimental
+        - federation_id
+        - escrow_pubkey
+        - resolver_pubkey
+        - arbiter_key
+        - arbiter_fee_key
+        - relay
+        - descriptor_coordinate
+      properties:
+        version:
+          type: string
+          example: 1.0.0
+        experimental:
+          type: boolean
+        federation_id:
+          $ref: "#/components/schemas/Hex32"
+        escrow_pubkey:
+          allOf:
+            - $ref: "#/components/schemas/Hex32"
+          description: Nostr key for `core/escrow`; also signs quotes.
+        resolver_pubkey:
+          allOf:
+            - $ref: "#/components/schemas/Hex32"
+          description: Nostr key for `core/resolver`; differs from the escrow key.
+        arbiter_key:
+          $ref: "#/components/schemas/CompressedKey"
+        arbiter_fee_key:
+          $ref: "#/components/schemas/CompressedKey"
+        relay:
+          type: string
+        descriptor_coordinate:
+          type: string
+          example: "30361:<escrow_pubkey>:fedimint-escrow"
+    QuoteRequest:
+      type: object
+      required: [amount_sats]
+      properties:
+        amount_sats:
+          type: integer
+          minimum: 1000
+          maximum: 1000000
+    QuoteResponse:
+      type: object
+      required: [quote_b64, signature]
+      properties:
+        quote_b64:
+          type: string
+          format: byte
+          description: >-
+            The exact quote bytes. Hash and verify these, never a re-serialised
+            object.
+          x-decodes-to:
+            $ref: "#/components/schemas/Quote"
+        signature:
+          type: string
+          pattern: "^[0-9a-f]{128}$"
+          description: BIP-340 signature by `escrow_pubkey` over SHA-256 of the decoded quote bytes.
+    Quote:
+      type: object
+      description: The JSON inside `quote_b64`.
+      required:
+        - version
+        - federation_id
+        - invite_code
+        - arbiter_key
+        - arbiter_fee_msat
+        - fee_keys
+        - amount_msat
+        - fallback
+        - valid_until
+      properties:
+        version:
+          type: integer
+          enum: [1]
+        federation_id:
+          $ref: "#/components/schemas/Hex32"
+        invite_code:
+          type: string
+        arbiter_key:
+          $ref: "#/components/schemas/CompressedKey"
+        arbiter_fee_msat:
+          type: integer
+        fee_keys:
+          type: array
+          items:
+            $ref: "#/components/schemas/CompressedKey"
+        amount_msat:
+          type: integer
+        fallback:
+          type: string
+          enum: [refund]
+        valid_until:
+          type: integer
+          description: Unix time.
+    RegisterRequest:
+      type: object
+      required: [coordination_id, escrow_id]
+      properties:
+        coordination_id:
+          $ref: "#/components/schemas/Hex32"
+        escrow_id:
+          $ref: "#/components/schemas/Hex32"
+    RegisterResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [secured, already_registered]
+        secure_event_id:
+          type: string
+          nullable: true
+    ContractView:
+      type: object
+      required:
+        - escrow_id
+        - federation_id
+        - funder_key
+        - recipient_key
+        - arbiter_key
+        - fee_keys
+        - amount_msat
+        - arbiter_fee_msat
+        - timeout
+        - resolution_period
+        - fallback
+        - status
+      properties:
+        escrow_id:
+          $ref: "#/components/schemas/Hex32"
+        federation_id:
+          $ref: "#/components/schemas/Hex32"
+        funder_key:
+          $ref: "#/components/schemas/CompressedKey"
+        recipient_key:
+          $ref: "#/components/schemas/CompressedKey"
+        arbiter_key:
+          $ref: "#/components/schemas/CompressedKey"
+        fee_keys:
+          type: array
+          items:
+            $ref: "#/components/schemas/CompressedKey"
+        amount_msat:
+          type: integer
+        arbiter_fee_msat:
+          type: integer
+        timeout:
+          type: integer
+        resolution_period:
+          type: integer
+        fallback:
+          type: string
+          enum: [refund, split, swap_arbiter]
+        status:
+          type: string
+          enum: [active, disputed, released, refunded, split]
+        resolve_by:
+          type: integer
+          nullable: true
+    EscrowStatus:
+      type: object
+      required: [contract, claim_pool, federation_time]
+      properties:
+        contract:
+          $ref: "#/components/schemas/ContractView"
+        claim_pool:
+          type: array
+          items:
+            type: object
+            required: [key, amount_msat]
+            properties:
+              key:
+                $ref: "#/components/schemas/CompressedKey"
+              amount_msat:
+                type: integer
+        federation_time:
+          type: integer
+        coordination_id:
+          type: string
+          nullable: true
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        reasons:
+          type: array
+          items:
+            type: string

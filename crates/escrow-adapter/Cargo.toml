@@ -19,6 +19,7 @@ fedimint-dummy-client = { workspace = true }
 fedimint-mint-client = { workspace = true }
 fedimint-escrow-client = { workspace = true }
 fedimint-escrow-common = { workspace = true }
+fedimint-escrow-reader = { workspace = true }
 futures = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

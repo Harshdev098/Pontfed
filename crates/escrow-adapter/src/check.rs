@@ -28,11 +28,23 @@ pub fn mismatches(c: &ContractView, e: &Expected) -> Vec<String> {
     };
     check(c.status == Status::Active, "contract is not Active");
     check(c.federation_id == e.federation_id, "federation id differs");
-    check(c.recipient_key == e.recipient_key, "recipient key is not the customer's");
-    check(c.arbiter_key == e.arbiter_key, "arbiter key is not the quoted one");
-    check(c.arbiter_fee_msat == e.arbiter_fee_msat, "arbiter fee differs from the quote");
+    check(
+        c.recipient_key == e.recipient_key,
+        "recipient key is not the customer's",
+    );
+    check(
+        c.arbiter_key == e.arbiter_key,
+        "arbiter key is not the quoted one",
+    );
+    check(
+        c.arbiter_fee_msat == e.arbiter_fee_msat,
+        "arbiter fee differs from the quote",
+    );
     check(c.fee_keys == e.fee_keys, "fee keys differ from the quote");
-    check(c.amount_msat == e.amount_msat, "amount differs from the root bitcoin amount");
+    check(
+        c.amount_msat == e.amount_msat,
+        "amount differs from the root bitcoin amount",
+    );
     check(c.fallback == "refund", "fallback is not Refund");
     check(
         (e.timeout_min..=e.timeout_max).contains(&c.timeout),
@@ -90,7 +102,10 @@ mod tests {
     fn wrong_recipient_is_refused() {
         let (mut view, expected) = good();
         view.recipient_key = "02ee".into();
-        assert_eq!(mismatches(&view, &expected), ["recipient key is not the customer's"]);
+        assert_eq!(
+            mismatches(&view, &expected),
+            ["recipient key is not the customer's"]
+        );
     }
 
     #[test]
@@ -112,7 +127,10 @@ mod tests {
     fn timeout_too_early_is_refused() {
         let (mut view, expected) = good();
         view.timeout = 100;
-        assert_eq!(mismatches(&view, &expected), ["timeout is outside the schema limits"]);
+        assert_eq!(
+            mismatches(&view, &expected),
+            ["timeout is outside the schema limits"]
+        );
     }
 
     #[test]

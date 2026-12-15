@@ -16,9 +16,8 @@ base64 = { workspace = true }
 escrow-adapter = { workspace = true }
 hex = { workspace = true }
 nostr = { workspace = true }
-nostr-sdk = { workspace = true }
+nostr-io = { workspace = true }
 pontmore-core = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true }
-tracing = { workspace = true }

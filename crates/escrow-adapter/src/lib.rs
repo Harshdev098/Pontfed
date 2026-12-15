@@ -28,6 +28,7 @@ use fedimint_dummy_client::{DummyClientInit, DummyClientModule};
 use fedimint_escrow_client::input::EscrowInputSMState;
 use fedimint_escrow_client::{EscrowClientInit, EscrowClientModule};
 use fedimint_escrow_common::{EscrowContract, EscrowId, EscrowStatus, FallbackPolicy, Outcome};
+use fedimint_escrow_reader::EscrowReader;
 use fedimint_mint_client::MintClientInit;
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
@@ -159,12 +160,17 @@ impl Wallet {
         inits.attach(EscrowClientInit);
         builder.with_module_inits(inits);
         let secret = Client::load_or_generate_client_secret(&db).await;
-        let root = RootSecret::StandardDoubleDerive(PlainRootSecretStrategy::to_root_secret(&secret));
+        let root =
+            RootSecret::StandardDoubleDerive(PlainRootSecretStrategy::to_root_secret(&secret));
         let connectors = ConnectorRegistry::build_from_client_env().bind().await;
         let client = if Client::is_initialized(&db).await {
             builder.open(connectors, db, root).await?
         } else {
-            builder.preview(connectors, &invite).await?.join(db, root).await?
+            builder
+                .preview(connectors, &invite)
+                .await?
+                .join(db, root)
+                .await?
         };
         Ok(Self {
             client: Arc::new(client),
@@ -177,7 +183,9 @@ impl Wallet {
         }
     }
 
-    fn escrow(&self) -> Result<fedimint_client::module::ClientModuleInstance<'_, EscrowClientModule>> {
+    fn escrow(
+        &self,
+    ) -> Result<fedimint_client::module::ClientModuleInstance<'_, EscrowClientModule>> {
         Ok(self.client.get_first_module::<EscrowClientModule>()?)
     }
 
@@ -186,7 +194,11 @@ impl Wallet {
     }
 
     pub async fn balance_msat(&self) -> Result<u64> {
-        Ok(self.client.get_balance_for_btc(Account::Primary).await?.msats)
+        Ok(self
+            .client
+            .get_balance_for_btc(Account::Primary)
+            .await?
+            .msats)
     }
 
     /// Test faucet. The dummy module accepts inputs from nobody, so this
@@ -255,7 +267,11 @@ impl Wallet {
                 .filter(|s| *s > 0)
                 .ok_or_else(|| anyhow!("the requested timeout is already in the past"))?,
         );
-        let fee_keys = new.fee_keys.iter().map(|k| key(k)).collect::<Result<Vec<_>>>()?;
+        let fee_keys = new
+            .fee_keys
+            .iter()
+            .map(|k| key(k))
+            .collect::<Result<Vec<_>>>()?;
         let created = escrow
             .create_escrow(
                 None,
@@ -289,28 +305,43 @@ impl Wallet {
     }
 
     pub async fn contract(&self, escrow_id: &str) -> Result<Option<ContractView>> {
-        Ok(self.escrow()?.get_contract(id(escrow_id)?).await?.map(|c| view(&c)))
+        Ok(self
+            .escrow()?
+            .get_contract(id(escrow_id)?)
+            .await?
+            .map(|c| view(&c)))
     }
 
     /// `(key, msat)` entries still waiting to be claimed.
     pub async fn claim_pool(&self, escrow_id: &str) -> Result<Vec<(String, u64)>> {
         let pool = self.escrow()?.get_claim_pool(id(escrow_id)?).await?;
         Ok(pool
-            .map(|p| p.claimer.into_iter().map(|(k, a)| (k.to_string(), a.msats)).collect())
+            .map(|p| {
+                p.claimer
+                    .into_iter()
+                    .map(|(k, a)| (k.to_string(), a.msats))
+                    .collect()
+            })
             .unwrap_or_default())
     }
 
     /// The funder's release signature. It is a bearer authorisation until the
     /// contract leaves Active, so only ever send it privately.
     pub async fn sign_release(&self, escrow_id: &str) -> Result<String> {
-        let sig = self.escrow()?.sign_resolution_message(id(escrow_id)?, Outcome::Release).await?;
+        let sig = self
+            .escrow()?
+            .sign_resolution_message(id(escrow_id)?, Outcome::Release)
+            .await?;
         Ok(sig.to_string())
     }
 
     /// The arbiter's signed ruling (this client's escrow key must be the
     /// contract's arbiter key).
     pub async fn sign_ruling(&self, escrow_id: &str, ruling: Ruling) -> Result<String> {
-        let sig = self.escrow()?.sign_resolution_message(id(escrow_id)?, ruling.into()).await?;
+        let sig = self
+            .escrow()?
+            .sign_resolution_message(id(escrow_id)?, ruling.into())
+            .await?;
         Ok(sig.to_string())
     }
 
@@ -318,7 +349,10 @@ impl Wallet {
     pub async fn release(&self, escrow_id: &str, signature: &str) -> Result<u64> {
         let before = self.balance_msat().await?;
         let sig = Signature::from_str(signature).context("bad release signature")?;
-        let op = self.escrow()?.resolve_escrow(id(escrow_id)?, sig, None).await?;
+        let op = self
+            .escrow()?
+            .resolve_escrow(id(escrow_id)?, sig, None)
+            .await?;
         self.wait_resolution(op).await?;
         // The stream reports Released when the transaction is accepted, before
         // the new notes are spendable. See docs/findings.md.
@@ -330,7 +364,12 @@ impl Wallet {
         self.wait_resolution(op).await
     }
 
-    pub async fn submit_ruling(&self, escrow_id: &str, ruling: Ruling, signature: &str) -> Result<()> {
+    pub async fn submit_ruling(
+        &self,
+        escrow_id: &str,
+        ruling: Ruling,
+        signature: &str,
+    ) -> Result<()> {
         let sig = Signature::from_str(signature).context("bad ruling signature")?;
         let op = self
             .escrow()?
@@ -340,7 +379,10 @@ impl Wallet {
     }
 
     pub async fn trigger_fallback(&self, escrow_id: &str) -> Result<()> {
-        let op = self.escrow()?.trigger_fallback(id(escrow_id)?, None).await?;
+        let op = self
+            .escrow()?
+            .trigger_fallback(id(escrow_id)?, None)
+            .await?;
         self.wait_resolution(op).await
     }
 
@@ -364,7 +406,11 @@ impl Wallet {
     }
 
     async fn wait_resolution(&self, op: OperationId) -> Result<()> {
-        let mut states = self.escrow()?.subscribe_escrow_resolution(op).await?.into_stream();
+        let mut states = self
+            .escrow()?
+            .subscribe_escrow_resolution(op)
+            .await?
+            .into_stream();
         while let Some(state) = states.next().await {
             match state {
                 EscrowInputSMState::Failed { reason } => bail!("federation refused: {reason}"),
@@ -384,5 +430,27 @@ impl Wallet {
             tokio::time::sleep(Duration::from_millis(500)).await;
         }
         bail!("the ecash did not arrive in the wallet")
+    }
+}
+
+/// Read-only view of a federation: no wallet, no database, cannot spend.
+pub struct Reader {
+    inner: EscrowReader,
+}
+
+impl Reader {
+    pub async fn connect(invite: &str) -> Result<Self> {
+        let invite = InviteCode::from_str(invite).context("bad invite code")?;
+        Ok(Self {
+            inner: EscrowReader::connect(&invite).await?,
+        })
+    }
+
+    pub fn federation_id(&self) -> String {
+        self.inner.federation_id().to_string()
+    }
+
+    pub async fn contract(&self, escrow_id: &str) -> Result<Option<ContractView>> {
+        Ok(self.inner.contract(id(escrow_id)?).await?.map(|c| view(&c)))
     }
 }

@@ -29,12 +29,14 @@ fedimint-server = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733
 fedimint-server-core = { git = "https://github.com/fedimint/fedimint", rev = "9eb6733eeb8c371c015ba1aa35f6dfc717626733" }
 fedimint-escrow-client = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
 fedimint-escrow-common = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
+fedimint-escrow-reader = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
 fedimint-escrow-server = { git = "https://github.com/fedimint/fedimint-escrow", rev = "e1e7badda046c68ce78becb13022c7658872a4af" }
 # ---------------------------------------------------------------------------
 
 pontmore-core = { path = "crates/pontmore-core" }
 escrow-adapter = { path = "crates/escrow-adapter" }
 operator = { path = "crates/operator" }
+nostr-io = { path = "crates/nostr-io" }
 
 anyhow = "1"
 axum = "0.8"
