@@ -1,0 +1,122 @@
+{
+  "description": "core/secure signed by the agent, not the bound escrow key",
+  "expect": {
+    "state": "accepted",
+    "forked": false,
+    "rejected": [
+      "unauthorised signer"
+    ],
+    "root_error": null
+  },
+  "descriptor": {
+    "id": "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+    "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+    "created_at": 1779999400,
+    "kind": 30361,
+    "tags": [
+      [
+        "d",
+        "fedimint-escrow"
+      ],
+      [
+        "t",
+        "pontmore-network:fedimint"
+      ]
+    ],
+    "content": "{\"version\":1,\"escrow_type\":\"fedimint_escrow\",\"networks\":[\"fedimint\"],\"expires_at\":1780086400,\"service\":{\"schema\":{\"type\":\"openapi\",\"url\":\"https://example.com/fedimint-escrow-v1.0.0.yaml\"}}}",
+    "sig": "698669bf691464ce040c3766b92063e539d47821f48eb61a997f7333dfa69e01b88bd12adf63aac7d781baabb227484a035845ade42e8b29c021e439aac22722"
+  },
+  "root": {
+    "id": "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+    "pubkey": "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+    "created_at": 1780000000,
+    "kind": 7300,
+    "tags": [
+      [
+        "p",
+        "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+        "",
+        "swap/agent"
+      ],
+      [
+        "p",
+        "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+        "",
+        "swap/customer"
+      ],
+      [
+        "p",
+        "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+        "",
+        "core/escrow"
+      ],
+      [
+        "p",
+        "462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b",
+        "",
+        "core/resolver"
+      ],
+      [
+        "e",
+        "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+        "",
+        "escrow-version"
+      ],
+      [
+        "a",
+        "30361:531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337:fedimint-escrow",
+        "",
+        "escrow"
+      ]
+    ],
+    "content": "{\"version\":2,\"profile\":\"pontmore/swap@1\",\"terms\":{\"direction\":\"fiat_to_btc\",\"fiat\":{\"currency\":\"KES\",\"amount\":\"1000\"},\"bitcoin\":{\"amount\":\"60000\",\"unit\":\"sat\",\"network\":\"fedimint\"},\"payment_channel\":\"simulated@1\",\"deadlines\":{\"fiat_pay_by\":1780000300,\"fiat_confirm_by\":1780000480}},\"expires_at\":1780000180}",
+    "sig": "225106ed8ac6e31820c06f9e02d1000af4c0b5b12c531545422c292edc19042510b4d840193ab621a174f75ff7dd63b129986e931bec6091b1ac63d3a0763bac"
+  },
+  "actions": [
+    {
+      "id": "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000020,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/accept\"}",
+      "sig": "c38f7fcdba6f0be80c73e2240bb64079c15524e9f08e6e1d162136d716bbe37194c12d908cbac81c50df4fe0220c6e6a9ac8c8a618c6ef85152d5f6287fc7141"
+    },
+    {
+      "id": "9b124de6760de67582ff139ec47a3227bdd8127b234092ca9ca1d5f12f4ea79b",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000040,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/secure\",\"data\":{\"evidence\":[{\"type\":\"opaque\",\"value\":\"fedimint:fed:escrow\"}]}}",
+      "sig": "2eecfdce743f99f222baa0a23fda8b6e7129e301fba2fce5032dc985f9974422cbb605cbee56109ed785c48da5d65f100d8846f44be621328a17695a5b77cff9"
+    }
+  ],
+  "committed": {}
+}

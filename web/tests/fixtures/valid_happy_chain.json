@@ -1,0 +1,208 @@
+{
+  "description": "scenario A: accept, secure, fiat_sent, fiat_confirmed, authorize_settlement, settle",
+  "expect": {
+    "state": "settled",
+    "forked": false,
+    "rejected": [],
+    "root_error": null
+  },
+  "descriptor": {
+    "id": "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+    "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+    "created_at": 1779999400,
+    "kind": 30361,
+    "tags": [
+      [
+        "d",
+        "fedimint-escrow"
+      ],
+      [
+        "t",
+        "pontmore-network:fedimint"
+      ]
+    ],
+    "content": "{\"version\":1,\"escrow_type\":\"fedimint_escrow\",\"networks\":[\"fedimint\"],\"expires_at\":1780086400,\"service\":{\"schema\":{\"type\":\"openapi\",\"url\":\"https://example.com/fedimint-escrow-v1.0.0.yaml\"}}}",
+    "sig": "747cb15381e64209491e28ab7721474a3442c7ff3ca56eb5db8eecd43451e9303e9d216e9cbebbcefd717a7924169635321576a529581ddbb716a335dfe8ee08"
+  },
+  "root": {
+    "id": "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+    "pubkey": "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+    "created_at": 1780000000,
+    "kind": 7300,
+    "tags": [
+      [
+        "p",
+        "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+        "",
+        "swap/agent"
+      ],
+      [
+        "p",
+        "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+        "",
+        "swap/customer"
+      ],
+      [
+        "p",
+        "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+        "",
+        "core/escrow"
+      ],
+      [
+        "p",
+        "462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b",
+        "",
+        "core/resolver"
+      ],
+      [
+        "e",
+        "992ab150cbdbf58510ed0984bd4425fa2225047eca2f074354798b0caa28130a",
+        "",
+        "escrow-version"
+      ],
+      [
+        "a",
+        "30361:531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337:fedimint-escrow",
+        "",
+        "escrow"
+      ]
+    ],
+    "content": "{\"version\":2,\"profile\":\"pontmore/swap@1\",\"terms\":{\"direction\":\"fiat_to_btc\",\"fiat\":{\"currency\":\"KES\",\"amount\":\"1000\"},\"bitcoin\":{\"amount\":\"60000\",\"unit\":\"sat\",\"network\":\"fedimint\"},\"payment_channel\":\"simulated@1\",\"deadlines\":{\"fiat_pay_by\":1780000300,\"fiat_confirm_by\":1780000480}},\"expires_at\":1780000180}",
+    "sig": "73a1c61e1ac1eae9fef66e12f1314e6e6f4b7a38e5baf88e332390d38686799ef3502b943157cdd8471ddfe9ca3efbf5d5ffa1ce8bf705335f30aeec75d6f97e"
+  },
+  "actions": [
+    {
+      "id": "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000020,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/accept\"}",
+      "sig": "1f03f6b8ec5d5f4acee7719226cc85586d22b805e076d00b1ae30d020c22bedf036d45241a6df9c30fbdbb41268d6cb8b372f5a110a11100d95624bfe91ce377"
+    },
+    {
+      "id": "735880f2d3920a47ea110d4b046d5e1a2087184fbfe0f319d6aa96d35a98105b",
+      "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+      "created_at": 1780000040,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "53b9126d0d09be4fb9b0004e6f01ac709afd9e554acfc4d273d3f7752570a493",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/secure\",\"data\":{\"evidence\":[{\"type\":\"opaque\",\"value\":\"fedimint:fed:escrow\"}]}}",
+      "sig": "0a8965f9be133777aa44edfb64ce57d6d76d71cdda85de51c7b64c18460c4c60885ed001ca3e2e768d6feafcaa55e5f4ce8442bef1b8e508a58f691c187140b2"
+    },
+    {
+      "id": "b642b113910dd10d67e62dd0a18f2ed8c56d9655cc6b4b215b3dd3e73f83dc87",
+      "pubkey": "4d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+      "created_at": 1780000100,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "735880f2d3920a47ea110d4b046d5e1a2087184fbfe0f319d6aa96d35a98105b",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"swap/fiat_sent\",\"data\":{\"payment_reference\":\"pay-0001\"}}",
+      "sig": "541328001731ccd08c3602ad529202877e187e8fbf12419d72d77e65d2b94d055eb4e309a8176cc370d1caed76e7bd36c154429c2ce04a9c1bf65abdbca1d848"
+    },
+    {
+      "id": "e9e35e3962a02184647f077e8a80b2da59b8e1d7334c6e0905d063fcafc50493",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000150,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "b642b113910dd10d67e62dd0a18f2ed8c56d9655cc6b4b215b3dd3e73f83dc87",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"swap/fiat_confirmed\",\"data\":{\"payment_reference\":\"pay-0001\"}}",
+      "sig": "6684d91b237ede2452cefaec754be89d5e16b72d221f1f2b41dadac55a6d59e05e30d245e9cc549a3dced90a19d8c691e01eef3b02a408fb62f45a6ec1b599c0"
+    },
+    {
+      "id": "7949912aa70328981ffa8286d0f01a1a2b305948ebd0b54111f7cd044935424f",
+      "pubkey": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+      "created_at": 1780000160,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "e9e35e3962a02184647f077e8a80b2da59b8e1d7334c6e0905d063fcafc50493",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/authorize_settlement\"}",
+      "sig": "37c41171a8a3caf010b6ccf8f0ef9e2a0ea07b284baacacfe28840bd4c551a11e793be7c2a81596b26f0bfd3ab7483e112db831d16ffe05e982174c1480adfe7"
+    },
+    {
+      "id": "2ab6b8e495e26a5ef168f3dba3ebb495bef792c598f3ea3061adff66358489cd",
+      "pubkey": "531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+      "created_at": 1780000200,
+      "kind": 7301,
+      "tags": [
+        [
+          "e",
+          "3a3d5bc95c253aede214e72c7c2617f5d56c5494ae6ba703ed050910be05f42a",
+          "",
+          "root"
+        ],
+        [
+          "e",
+          "7949912aa70328981ffa8286d0f01a1a2b305948ebd0b54111f7cd044935424f",
+          "",
+          "prev"
+        ]
+      ],
+      "content": "{\"version\":2,\"action\":\"core/settle\"}",
+      "sig": "864ff3f9bbad0625c6bff92a000f60f61ead054182f7e053ae654154efad8d41c3f855d567b9d852eeb590894576665991837ff9e44de13ca9f10951b60588fe"
+    }
+  ],
+  "committed": {}
+}
