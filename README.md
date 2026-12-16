@@ -50,13 +50,15 @@ arbiter. Mapping and consistency table: [docs/mapping.md](docs/mapping.md).
 Keys, signatures and payment details never appear in public events: they travel in
 NIP-59 gift wraps.
 
+See [docs/architecture.md](docs/architecture.md) for who the parties are and what each crate and script does.
+
 ## Layout
 
 ```
 crates/pontmore-core   events, parsers, PIP-02 v2 + swap@1 chain validator (+ fixture tests)
 crates/escrow-adapter  the only crate that touches the Fedimint escrow client API
 crates/nostr-io        relay client, gift-wrapped private channel, key files
-crates/operator        web service, watcher, quotes, demo arbiter
+crates/operator        escrow service library + the `pontfed-operator` binary (the one thing an operator runs)
 crates/cli             `pontfed`: customer, agent, operator, chain viewer, smoke test
 crates/devnet          `pontfed-devnet`: 4 real guardians + a Nostr relay in one process
 web/                   React + Tailwind client (TypeScript port of the validator and flows)

@@ -12,6 +12,8 @@ npm run build     # typecheck + production build
 npm run dev
 ```
 
+**Look around without a federation:** open `/?preview=customer&step=3` or `/?preview=agent&step=4` (steps 0 to 6). This renders the real UI on canned data (real signed events from the test fixtures); nothing is sent anywhere.
+
 ## What it needs
 
 1. **The services**, which are not browser code: the local test federation, relay and
