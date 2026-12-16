@@ -114,3 +114,12 @@ sequenceDiagram
 
 M0 smoke, M1 `pontmore-core`, M2 operator, M3 scenario A, M4 scenarios B and C,
 M5 polish. One commit each.
+
+## Addendum: web client
+
+After M3 the plan gained a browser client (`web/`: React, Tailwind, Nostr, the Fedimint
+SDK) as the friendlier front end. It is a TypeScript port of the validator and the two
+actor flows, checked against the Rust fixtures and against the live Rust stack
+(`scripts/interop.sh`). The federation guardians and the operator stay Rust: guardians
+are Fedimint server software, and the operator needs an HTTP server plus a Fedimint
+client in a long-running process, which the browser SDK cannot be.

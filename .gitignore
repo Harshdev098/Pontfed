@@ -1,3 +1,5 @@
 target/
 .pontfed/
 *.log
+node_modules/
+web/dist/
